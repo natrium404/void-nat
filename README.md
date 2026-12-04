@@ -26,6 +26,7 @@ Or, if `void-packages` already exists:
 ```sh
     scripts/sync.sh            # pull upstream safely
     scripts/check.sh [pkg...]  # check and report status of each pkg
+    scripts/update.sh [pkg...] # check upstream for newer versions
     scripts/build.sh [pkg...]  # sync and build pkg
     scripts/clean.sh           # clean all the mess and ready for sync
     scripts/purge.sh           # remove all the cache, build pkgs
