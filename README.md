@@ -41,3 +41,8 @@ Also the [CONTRIBUTING](https://github.com/natrium404/void-packages-11/blob/mast
     git add srcpkgs/<pkgname> && git commit -m "New package: <pkgname>-<version>"
     git push
 ```
+
+Private packages go in `srcpkgs/private/<pkgname>/` instead — that path is
+gitignored, so they stay local-only. Back them up yourself; fresh clones
+won't have them. All scripts (`build`, `install`, `check`, `sync`, `find`)
+treat them the same as public packages.

@@ -19,13 +19,12 @@ pkgs=${*:-$(list_custom_pkgs)}
 }
 
 for pkg in $pkgs; do
-	mine="$CUSTOM_SRC/$pkg/template"
-	theirs="$PKGS_DIR/srcpkgs/$pkg/template"
-
-	[ -f "$mine" ] || {
-		warn "$pkg: missing $mine"
+	mdir=$(custom_pkg_dir "$pkg") || {
+		warn "$pkg: not found in $CUSTOM_SRC"
 		continue
 	}
+	mine="$mdir/template"
+	theirs="$PKGS_DIR/srcpkgs/$pkg/template"
 
 	vmine=$(template_version "$mine")
 

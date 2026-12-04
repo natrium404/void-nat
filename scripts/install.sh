@@ -31,7 +31,7 @@ custom_pkgs=""
 upstream_pkgs=""
 
 for pkg in "$@"; do
-	if [ -f "$CUSTOM_SRC/$pkg/template" ]; then
+	if custom_pkg_dir "$pkg" >/dev/null; then
 		custom_pkgs="$custom_pkgs $pkg"
 	elif [ -f "$PKGS_DIR/srcpkgs/$pkg/template" ]; then
 		upstream_pkgs="$upstream_pkgs $pkg"

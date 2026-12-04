@@ -1,5 +1,6 @@
 masterdir/
 hostdir/
+srcpkgs/private/
 
 # editor / OS
 *.swp

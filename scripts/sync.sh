@@ -49,20 +49,19 @@ pkgs=$(list_custom_pkgs)
 }
 
 printf '%s\n' "$pkgs" | while IFS= read -r pkg; do
-	mine="$CUSTOM_SRC/$pkg/template"
-	theirs="$PKGS_DIR/srcpkgs/$pkg/template"
-
-	[ -f "$mine" ] || {
+	mdir=$(custom_pkg_dir "$pkg") || {
 		warn "  [skip]     $pkg - no template in custom"
 		continue
 	}
+	mine="$mdir/template"
+	theirs="$PKGS_DIR/srcpkgs/$pkg/template"
 
 	vmine=$(template_version "$mine")
 
 	if [ ! -f "$theirs" ]; then
 		printf '  %s[new]%s      %s (%s) - not in upstream\n' \
 			"$C_GREEN" "$C_RESET" "$pkg" "$vmine"
-		[ "$DRY" -eq 0 ] && cp -rT "$CUSTOM_SRC/$pkg" "$PKGS_DIR/srcpkgs/$pkg"
+		[ "$DRY" -eq 0 ] && cp -rT "$mdir" "$PKGS_DIR/srcpkgs/$pkg"
 		unique=$((unique + 1))
 		continue
 	fi
@@ -72,12 +71,12 @@ printf '%s\n' "$pkgs" | while IFS= read -r pkg; do
 	if ver_eq "$vmine" "$vtheirs"; then
 		printf '  %s[same]%s     %s (%s) - identical version\n' \
 			"$C_BLUE" "$C_RESET" "$pkg" "$vmine"
-		[ "$DRY" -eq 0 ] && cp -rT "$CUSTOM_SRC/$pkg" "$PKGS_DIR/srcpkgs/$pkg"
+		[ "$DRY" -eq 0 ] && cp -rT "$mdir" "$PKGS_DIR/srcpkgs/$pkg"
 		identical=$((identical + 1))
 	elif ver_gt "$vmine" "$vtheirs"; then
 		printf '  %s[newer]%s    %s (%s > %s) - overlaying\n' \
 			"$C_GREEN" "$C_RESET" "$pkg" "$vmine" "$vtheirs"
-		[ "$DRY" -eq 0 ] && cp -rT "$CUSTOM_SRC/$pkg" "$PKGS_DIR/srcpkgs/$pkg"
+		[ "$DRY" -eq 0 ] && cp -rT "$mdir" "$PKGS_DIR/srcpkgs/$pkg"
 		overlayed=$((overlayed + 1))
 	elif ver_gt "$vtheirs" "$vmine"; then
 		printf '  %s[STALE]%s    %s (%s < %s) - SKIPPED\n' \
@@ -87,7 +86,7 @@ printf '%s\n' "$pkgs" | while IFS= read -r pkg; do
 	else
 		printf '  %s[?]%s        %s (mine=%s theirs=%s) - overlaying anyway\n' \
 			"$C_YELLOW" "$C_RESET" "$pkg" "$vmine" "$vtheirs"
-		[ "$DRY" -eq 0 ] && cp -rT "$CUSTOM_SRC/$pkg" "$PKGS_DIR/srcpkgs/$pkg"
+		[ "$DRY" -eq 0 ] && cp -rT "$mdir" "$PKGS_DIR/srcpkgs/$pkg"
 		overlayed=$((overlayed + 1))
 	fi
 done

@@ -93,12 +93,25 @@ ver_gt() {
 # exit 0 if $1 == $2
 ver_eq() { [ "$1" = "$2" ]; }
 
+# Resolve a custom package name to its source dir.
+# Searches srcpkgs/<pkg>/ and one level deeper (e.g. srcpkgs/private/<pkg>/).
+custom_pkg_dir() {
+	for d in "$CUSTOM_SRC/$1" "$CUSTOM_SRC"/*/"$1"; do
+		[ -f "$d/template" ] && {
+			printf '%s\n' "$d"
+			return 0
+		}
+	done
+	return 1
+}
+
 # listing
-# Iterate custom packages. Usage: list_custom_pkgs | while read pkg; do ...
+# Iterate custom packages (only dirs containing a template).
+# Usage: list_custom_pkgs | while read pkg; do ...
 list_custom_pkgs() {
 	[ -d "$CUSTOM_SRC" ] || return 0
-	for d in "$CUSTOM_SRC"/*/; do
-		[ -d "$d" ] || continue
-		printf '%s\n' "$(basename "$d")"
+	for t in "$CUSTOM_SRC"/*/template "$CUSTOM_SRC"/*/*/template; do
+		[ -f "$t" ] || continue
+		printf '%s\n' "$(basename "$(dirname "$t")")"
 	done
 }

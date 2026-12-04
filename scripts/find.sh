@@ -39,12 +39,12 @@ search_repo() {
 
 	[ -d "$dir" ] || return 0
 
-	for tpl in "$dir"/*/template; do
+	for tpl in "$dir"/*/template "$dir"/*/*/template; do
 		[ -f "$tpl" ] || continue
 		pkg_dir=${tpl%/template}
 		pkg=${pkg_dir##*/}
 
-		if [ "$label" = "upstream" ] && [ -f "$CUSTOM_SRC/$pkg/template" ]; then
+		if [ "$label" = "upstream" ] && custom_pkg_dir "$pkg" >/dev/null; then
 			continue
 		fi
 
