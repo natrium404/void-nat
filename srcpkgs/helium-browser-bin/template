@@ -1,6 +1,6 @@
 # Template file for 'helium-browser-bin'
 pkgname=helium-browser-bin
-version=0.22.4.1
+version=0.22.6.1
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -10,7 +10,8 @@ license="GPL-3.0-only AND BSD-3-Clause"
 homepage="https://helium.computer/"
 changelog="https://github.com/imputnet/helium-linux/releases"
 distfiles="https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64_linux.tar.xz"
-checksum=00d0fd239315549e91253cf2495b021a403ccf98977a7925742b020c0577bd2c
+checksum=5a482e3c832389a4023b767d98d6711779aa5695fb3960148864a87205cc33b6
+
 provides="helium-browser-${version}_${revision}"
 conflicts="helium-browser helium"
 nopie=yes
