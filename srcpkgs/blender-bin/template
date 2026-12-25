@@ -1,0 +1,41 @@
+# Template file for 'blender-bin'
+pkgname=blender-bin
+version=5.3.1
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+short_desc="3D creation suite"
+maintainer="Natrium <heynatrium@proton.me>"
+license="GPL-3.0-or-later"
+homepage="https://www.blender.org"
+changelog="https://www.blender.org/download/releases/"
+distfiles="https://download.blender.org/release/Blender${version%.*}/blender-${version}-linux-x64.tar.xz"
+checksum=32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe
+provides="blender-${version}_${revision}"
+conflicts="blender"
+nopie=yes
+nostrip=yes
+python_version=ignore
+allow_unknown_shlibs=yes
+
+
+do_install() {
+	vmkdir opt/blender
+	vcopy "blender-${version}-linux-x64/*" opt/blender
+
+	chmod 0755 ${DESTDIR}/opt/blender/blender \
+		${DESTDIR}/opt/blender/blender-launcher \
+		${DESTDIR}/opt/blender/blender-thumbnailer
+
+	vmkdir usr/bin
+	ln -sf /opt/blender/blender ${DESTDIR}/usr/bin/blender
+
+	vinstall ${DESTDIR}/opt/blender/blender.desktop 644 usr/share/applications
+	vsed -i ${DESTDIR}/usr/share/applications/blender.desktop \
+		-e 's|^Exec=.*|Exec=/usr/bin/blender %F|'
+
+	vinstall ${DESTDIR}/opt/blender/blender.svg 644 usr/share/icons/hicolor/scalable/apps
+	vinstall ${DESTDIR}/opt/blender/blender-symbolic.svg 644 usr/share/icons/hicolor/scalable/apps
+
+	vlicense "blender-${version}-linux-x64/copyright.txt"
+}

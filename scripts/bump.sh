@@ -74,8 +74,12 @@ bump_one() {
 
 	# render URL with the new version
 	arch=$(uname -m)
+	vmajor=${new%%.*}
+	vminor=${new%.*}
 	url=$(printf '%s' "$df" |
-		sed -e "s/\\\${version}/$new/g" \
+		sed -e "s/\\\${version%\\.\\*}/$vminor/g" \
+			-e "s/\\\${version%%\\.\\*}/$vmajor/g" \
+			-e "s/\\\${version}/$new/g" \
 			-e "s/\\\$version/$new/g" \
 			-e "s/\\\${archs}/$arch/g" \
 			-e "s/\\\$archs/$arch/g")

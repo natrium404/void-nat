@@ -1,0 +1,9 @@
+# update-check override for blender-bin.
+# Patch versions live inside per-minor dirs (release/Blender5.3/), so build
+# the list of newest minor dirs dynamically, then grep each listing for
+# blender-*-linux-x64.tar.xz versions.
+site=$(curl -fsSL --max-time 10 https://download.blender.org/release/ |
+	grep -oE 'Blender[0-9]+\.[0-9]+/' |
+	sed 's|/$||; s|^|https://download.blender.org/release/|' |
+	sort -Vu | tail -n 4)
+pattern='blender-\K[\d.]+(?=-linux-x64\.tar\.xz)'
