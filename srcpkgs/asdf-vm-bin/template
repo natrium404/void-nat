@@ -1,6 +1,6 @@
 # Template file for 'asdf-vm-bin'
 pkgname=asdf-vm-bin
-version=0.20.2
+version=0.20.3
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -10,7 +10,7 @@ license="MIT"
 homepage="https://asdf-vm.com/"
 changelog="https://github.com/asdf-vm/asdf/blob/master/CHANGELOG.md"
 distfiles="https://github.com/asdf-vm/asdf/releases/download/v${version}/asdf-v${version}-linux-amd64.tar.gz"
-checksum=6d45e6fab12f50a259b5643adf06a2e77af30a87300b4402440eda09af467a6d
+checksum=25b1521a800d1f6b4428666e17bea39e6f6775823b0713695a884b0589ccab13
 provides="asdf-vm-${version}_${revision}"
 nopie=yes
 nostrip=yes
