@@ -37,6 +37,9 @@ _void_nat() {
 	install.sh)
 		flags=(--no-build -h --help)
 		;;
+	remove.sh)
+		flags=(--yes -y -h --help)
+		;;
 	find.sh)
 		flags=(-d --desc -h --help)
 		;;
@@ -83,8 +86,8 @@ _void_nat() {
 }
 
 compdef _void_nat \
-	build.sh bump.sh check.sh clean.sh find.sh install.sh \
+	build.sh bump.sh check.sh clean.sh find.sh install.sh remove.sh \
 	purge.sh sync.sh update.sh bootstrap.sh \
 	scripts/build.sh scripts/bump.sh scripts/check.sh scripts/clean.sh \
-	scripts/find.sh scripts/install.sh scripts/purge.sh scripts/sync.sh \
-	scripts/update.sh scripts/bootstrap.sh
+	scripts/find.sh scripts/install.sh scripts/remove.sh scripts/purge.sh \
+	scripts/sync.sh scripts/update.sh scripts/bootstrap.sh

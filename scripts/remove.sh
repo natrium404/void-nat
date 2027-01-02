@@ -42,12 +42,13 @@ if [ "$YES" -eq 0 ]; then
 fi
 
 for pkg in "$@"; do
+	info "removing $pkg"
 	mdir=$(custom_pkg_dir "$pkg")
 
 	# uninstall from the live system, if installed
 	if xbps-query -s "$pkg" >/dev/null 2>&1; then
 		info "uninstalling $pkg from system"
-		sudo xbps-remove "$pkg" || warn "xbps-remove failed for $pkg"
+		sudo xbps-remove -y "$pkg" || warn "xbps-remove failed for $pkg"
 	else
 		info "$pkg not installed on system, skipping uninstall"
 	fi
