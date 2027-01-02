@@ -30,6 +30,7 @@ Or, if `void-packages` already exists:
     scripts/build.sh [pkg...]  # sync and build pkg
     scripts/clean.sh           # clean all the mess and ready for sync
     scripts/purge.sh           # remove all the cache, build pkgs
+    scripts/remove.sh [pkg...] # uninstall pkg from system and delete it from srcpkgs
 ```
 
 ## Adding a package
